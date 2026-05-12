@@ -1,0 +1,207 @@
+/* =========================================
+   1. Design Tokens & Root Variables
+   (Defining colors and typography for easy updates)
+   ========================================= */
+:root {
+    /* Primary Colors */
+    --color-primary-green: hsl(158, 36%, 37%); /* Dark Cyan */
+    --color-primary-green-hover: hsl(158, 36%, 20%); /* Darker shade for hover */
+    --color-primary-cream: hsl(30, 38%, 92%); /* Main background */
+
+    /* Neutral Colors */
+    --color-neutral-dark-blue: hsl(212, 21%, 14%); /* Very Dark Blue */
+    --color-neutral-grayish-blue: hsl(228, 12%, 48%); /* Dark Grayish Blue */
+    --color-neutral-white: hsl(0, 0%, 100%);
+
+    /* Typography */
+    --font-family-sans: 'Montserrat', sans-serif; /* Montserrat: weights 500, 700 */
+    --font-family-serif: 'Fraunces', serif; /* Fraunces: weight 700 */
+    
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+}
+
+/* =========================================
+   2. Reset & Global Styles
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-primary-cream);
+    font-family: var(--font-family-sans);
+    font-size: 14px; /* Default body font size (around 0.875rem) */
+    font-weight: var(--font-weight-medium);
+    color: var(--color-neutral-grayish-blue);
+    line-height: 1.6; /* Improves readability */
+    
+    /* Centering the card on the screen vertically and horizontally */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px; /* Mobile padding from edge */
+}
+
+/* =========================================
+   3. Card Container (layout and positioning)
+   ========================================= */
+.card-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.card {
+    background-color: var(--color-neutral-white);
+    max-width: 600px; /* Maximum desktop width */
+    width: 100%;
+    
+    border-radius: 10px;
+    overflow: hidden; /* Ensures image respects the border-radius */
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+
+    /* Desktop layout (default): Image on left, text on right */
+    display: flex;
+}
+
+/* =========================================
+   4. Card Image Section
+   ========================================= */
+.card__image-container {
+    flex: 1; /* Both containers take up 50% width on desktop */
+}
+
+.card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image fills the space without distortion */
+    display: block; /* Removes any default inline-block spacing issues */
+}
+
+/* =========================================
+   5. Card Details (Content Section)
+   ========================================= */
+.card__details {
+    flex: 1; /* Both containers take up 50% width on desktop */
+    padding: 32px; /* Inner padding for desktop */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Spreads out content vertically */
+}
+
+/* -- Text Styles -- */
+.card__category {
+    font-size: 0.75rem; /* Smaller, uppercase 'Perfume' */
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.card__title {
+    font-family: var(--font-family-serif);
+    font-weight: var(--font-weight-bold);
+    font-size: 2rem; /* Matches design title size */
+    color: var(--color-neutral-dark-blue);
+    line-height: 1;
+    margin-bottom: 24px;
+}
+
+.card__description {
+    font-size: 0.875rem; /* ~14px */
+    color: var(--color-neutral-grayish-blue);
+    line-height: 1.6;
+    margin-bottom: 29px;
+}
+
+/* -- Price Section -- */
+.card__price-section {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    margin-bottom: 30px;
+}
+
+.card__price-new {
+    font-family: var(--font-family-serif);
+    font-weight: var(--font-weight-bold);
+    font-size: 2rem;
+    color: var(--color-primary-green);
+}
+
+.card__price-old {
+    font-size: 0.8125rem; /* Smaller ~13px */
+    text-decoration: line-through; /* Strikethrough price */
+    color: var(--color-neutral-grayish-blue);
+}
+
+/* -- The Button -- */
+.card__button {
+    background-color: var(--color-primary-green);
+    color: var(--color-neutral-white);
+    border: none;
+    border-radius: 8px;
+    
+    font-family: var(--font-family-sans);
+    font-weight: var(--font-weight-bold);
+    font-size: 0.875rem;
+    
+    padding: 16px;
+    width: 100%;
+    cursor: pointer;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11.6px;
+    
+    transition: background-color 0.2s ease; /* Smooth hover transition */
+}
+
+.card__button:hover {
+    background-color: var(--color-primary-green-hover);
+}
+
+.card__button-icon {
+    display: block; /* Assumes an image tag is used in HTML */
+}
+
+/* =========================================
+   6. Responsive Layout (Mobile Rules)
+   ========================================= */
+/* When the screen width is less than 600px... */
+@media (max-width: 600px) {
+    body {
+        padding: 24px 16px; /* Reduced vertical padding */
+    }
+    
+    .card {
+        flex-direction: column; /* Stack image above text */
+        max-width: 343px; /* Reduced width for standard mobile screens */
+    }
+
+    .card__image-container {
+        width: 100%;
+        height: 240px; /* Set a fixed height for mobile aspect ratio */
+    }
+
+    .card__details {
+        padding: 24px; /* Reduced mobile padding */
+    }
+
+    .card__title {
+        font-size: 1.75rem; /* Slightly smaller mobile title */
+        margin-bottom: 16px;
+    }
+    
+    .card__description {
+        margin-bottom: 24px;
+    }
+    
+    .card__price-section {
+        margin-bottom: 20px;
+    }
+}
