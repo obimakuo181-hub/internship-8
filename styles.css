@@ -1,7 +1,4 @@
-/* =========================================
-   1. Design Tokens & Root Variables
-   (Defining colors and typography for easy updates)
-   ========================================= */
+
 :root {
     /* Primary Colors */
     --color-primary-green: hsl(158, 36%, 37%); /* Dark Cyan */
